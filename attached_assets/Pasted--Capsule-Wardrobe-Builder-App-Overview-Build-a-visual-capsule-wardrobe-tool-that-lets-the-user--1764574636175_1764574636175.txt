@@ -1,0 +1,177 @@
+# Capsule Wardrobe Builder App
+
+## Overview
+Build a visual capsule wardrobe tool that lets the user see outfit combinations by stacking color blocks representing each layer of clothing. The app should feel minimal, modern, and dark-themed—not playful or childish. This is a tool for a 33-year-old man who thinks visually and wants to see how colors work together before getting dressed or making purchases.
+
+## Core Functionality
+
+### 1. Outfit Builder
+- Stack of 5 layers: Hat → Layer → Top → Pants → Shoes
+- Each layer displays as a horizontal color block
+- User cycles through options for each layer using arrow buttons
+- Color blocks should be proportioned to roughly represent the visual weight of each piece on the body (hat smallest, pants longest)
+- When a layer (jacket/sweater/overshirt) is selected, show the top "peeking through" as a smaller block inside the layer block
+- Labels next to each block showing the piece name
+- Preview panel showing the full stack
+
+### 2. Outfit Generator
+- Generate all viable combinations automatically
+- Filter out bad pairings (same color layer + top, navy on navy, olive on olive)
+- Display as a paginated grid of outfit cards
+- Each card shows the color stack + piece names
+- Random button to jump to a random combination
+- Should calculate and display total number of viable combinations
+
+### 3. Presets
+- Pre-built outfit formulas the user can click to load instantly
+- Show color swatches as preview for each preset
+- Presets include: Earth Tones, All Black + Pop, Workwear, Clean Minimal, Forest + Saffron, Navy Stack
+
+### 4. Inventory Management
+- Track which pieces user owns vs. needs to buy
+- Visual indicator (green dot = own, yellow = in cart, outlined = need)
+- Ability to toggle ownership status
+- Shopping list view organized by purchase priority (Now / Next / Later)
+
+---
+
+## Color Palette
+
+### Neutrals
+- Black: #0d0d0d
+- Charcoal: #3d3d3d
+- Navy: #1a2f4a
+- White: #fafafa
+
+### Accent Colors
+- Olive: #4a5240
+- Forest Green: #1e3d31
+- Saffron: #c9962b
+- Terracotta: #a85a3c
+- Wine: #5c2434
+
+---
+
+## Wardrobe Pieces
+
+### HATS
+**Own:**
+- Realtree Camo (olive tones)
+- Khaki dad hat
+- Navy Alaskan Bowl Co hat
+- Black dad hats (multiple)
+- White hats (multiple)
+- Braves hat (navy)
+
+### TOPS
+**Own:**
+- Sage green tee
+- Navy button downs (2+)
+- Tan striped button-up
+- Graphic tees (~10+, rotation pieces, not part of capsule core)
+
+**Need:**
+- White tee ×3
+- Black tee ×2
+- Saffron tee
+- Terracotta tee
+- Olive tee
+
+### SWEATERS & HOODIES
+**Own:**
+- Saffron Richie Rich hoodie
+- Heather grey crewneck (blank)
+- Heather grey HAHA graphic crewneck
+
+**In Cart:**
+- Woodland sweater (forest green) — J.Crew $59
+
+**Need:**
+- Wine crewneck (optional/later)
+
+### LAYERS (Overshirts / Chore Coats)
+**Need:**
+- Charcoal overshirt
+- Olive chore coat
+
+### OUTERWEAR
+**Own:**
+- Navy bomber
+- Black North Face (logo, worn zipped up as complete look—not a layering piece)
+
+**Need:**
+- Black bomber (replacement)
+
+### PANTS
+**Own:**
+- Black dri-fit drawstring pants ×2
+
+**In Cart:**
+- Black chinos — J.Crew $69
+
+**Need:**
+- Medium wash denim (straight leg or relaxed taper)
+
+### SHOES
+**Own:**
+- Nike SBs (white/black, daily beaters)
+- White Air Forces
+- Blazer Low Steve Harrington edition
+
+**In Cart:**
+- Reebok Club C 85 (int-white/sheer grey) — $71
+- Nike Court Shot (white/black swoosh) — $80
+
+**Need:**
+- Black loafers
+
+---
+
+## Purchase Priority
+
+### NOW (In Cart)
+- Reebok Club C 85 — $71
+- Nike Court Shot — $80
+- Woodland Sweater — $59
+- Black Chinos — $69
+**Total: ~$279**
+
+### NEXT (Round 2)
+- White tees ×3 — ~$45
+- Black tees ×2 — ~$30
+- Saffron tee — ~$20
+- Terracotta tee — ~$20
+- Charcoal overshirt — ~$80
+**Total: ~$195**
+
+### LATER (Round 3)
+- Olive chore coat — ~$120
+- Medium wash denim — ~$90
+- Black loafers — ~$150
+- Black bomber — ~$100
+**Total: ~$460**
+
+---
+
+## Design Requirements
+- Dark theme (neutral-950 background, neutral-900 cards)
+- Minimal, clean UI—no emojis, no playful elements
+- Sans-serif typography
+- Subtle hover states and transitions
+- Color blocks should have slight rounding
+- White/light colors should have subtle border so they don't disappear into cards
+- Mobile responsive
+
+## Tech Preferences
+- React
+- Tailwind CSS
+- No backend needed—all state can be local/client-side
+- Could add localStorage to persist inventory status
+
+---
+
+## Math
+With the full capsule:
+- 4 pants × 8 tops × 3 layers × 2 outerwear = 192 base combinations
+- Add hats and shoes variations, plus no-layer days, and it expands significantly
+- The generator should filter out color clashes and show only viable pairings
