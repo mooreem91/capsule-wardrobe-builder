@@ -1,13 +1,15 @@
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { WARDROBE_DATA, WardrobePiece, PRESETS, Preset } from "@/lib/data";
 import { HatIcon, LayerIcon, TopIcon, PantsIcon, ShoesIcon } from "./ClothingIcons";
 import { Button } from "@/components/ui/button";
-import { Shuffle, Save, ShoppingBag, Check, AlertCircle, X } from "lucide-react";
+import { Shuffle, Save, ShoppingBag, Check, Search, SlidersHorizontal, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 export function OutfitBuilder() {
   // Selection State
@@ -19,17 +21,42 @@ export function OutfitBuilder() {
     shoes: 0
   });
 
-  // Filtered Data
-  const hats = WARDROBE_DATA.filter(i => i.category === 'hat');
-  const layers = WARDROBE_DATA.filter(i => i.category === 'layer');
-  const tops = WARDROBE_DATA.filter(i => i.category === 'top');
-  const pants = WARDROBE_DATA.filter(i => i.category === 'pants');
-  const shoes = WARDROBE_DATA.filter(i => i.category === 'shoes');
+  const [activeTab, setActiveTab] = useState("all");
 
-  // Active Category for "Picker" view
-  const [activeCategory, setActiveCategory] = useState<'hat' | 'layer' | 'top' | 'pants' | 'shoes' | null>('layer');
+  // Filtered Data Helpers
+  const getCategoryItems = (cat: string) => WARDROBE_DATA.filter(i => i.category === cat);
+  const hats = getCategoryItems('hat');
+  const layers = getCategoryItems('layer');
+  const tops = getCategoryItems('top');
+  const pants = getCategoryItems('pants');
+  const shoes = getCategoryItems('shoes');
 
-  // Randomize Function
+  // Current Selection Objects
+  const currentHat = hats[selectedIndices.hat];
+  const currentLayer = layers[selectedIndices.layer];
+  const currentTop = tops[selectedIndices.top];
+  const currentPants = pants[selectedIndices.pants];
+  const currentShoes = shoes[selectedIndices.shoes];
+
+  const currentOutfit = [currentHat, currentLayer, currentTop, currentPants, currentShoes];
+  
+  // Stats
+  const totalCost = currentOutfit
+    .filter(p => !p.owned && p.price)
+    .reduce((sum, p) => sum + (p.price || 0), 0);
+  
+  const itemsNeeded = currentOutfit.filter(p => !p.owned).length;
+
+  // Selection Handler
+  const selectItem = (item: WardrobePiece) => {
+    const catList = getCategoryItems(item.category);
+    const index = catList.findIndex(i => i.id === item.id);
+    if (index !== -1) {
+      setSelectedIndices(prev => ({ ...prev, [item.category]: index }));
+    }
+  };
+
+  // Randomize
   const randomize = () => {
     setSelectedIndices({
       hat: Math.floor(Math.random() * hats.length),
@@ -40,266 +67,243 @@ export function OutfitBuilder() {
     });
   };
 
-  // Current Selection Objects
-  const currentHat = hats[selectedIndices.hat];
-  const currentLayer = layers[selectedIndices.layer];
-  const currentTop = tops[selectedIndices.top];
-  const currentPants = pants[selectedIndices.pants];
-  const currentShoes = shoes[selectedIndices.shoes];
+  // Preset Handler
+  const applyPreset = (preset: Preset) => {
+    const h = hats.findIndex(i => i.id === preset.pieces.hat);
+    const l = layers.findIndex(i => i.id === preset.pieces.layer);
+    const t = tops.findIndex(i => i.id === preset.pieces.top);
+    const p = pants.findIndex(i => i.id === preset.pieces.pants);
+    const s = shoes.findIndex(i => i.id === preset.pieces.shoes);
 
-  const currentOutfit = [currentHat, currentLayer, currentTop, currentPants, currentShoes];
-  const totalCost = currentOutfit
-    .filter(p => !p.owned && p.price)
-    .reduce((sum, p) => sum + (p.price || 0), 0);
+    setSelectedIndices({
+      hat: h !== -1 ? h : 0,
+      layer: l !== -1 ? l : layers.findIndex(i => i.name === 'No Layer'),
+      top: t !== -1 ? t : 0,
+      pants: p !== -1 ? p : 0,
+      shoes: s !== -1 ? s : 0,
+    });
+  };
 
-  const itemsNeeded = currentOutfit.filter(p => !p.owned).length;
-
-  // Helper to get data for active category
-  const getActiveCategoryData = () => {
-    switch (activeCategory) {
-      case 'hat': return { items: hats, current: selectedIndices.hat, set: (i: number) => setSelectedIndices(p => ({...p, hat: i})) };
-      case 'layer': return { items: layers, current: selectedIndices.layer, set: (i: number) => setSelectedIndices(p => ({...p, layer: i})) };
-      case 'top': return { items: tops, current: selectedIndices.top, set: (i: number) => setSelectedIndices(p => ({...p, top: i})) };
-      case 'pants': return { items: pants, current: selectedIndices.pants, set: (i: number) => setSelectedIndices(p => ({...p, pants: i})) };
-      case 'shoes': return { items: shoes, current: selectedIndices.shoes, set: (i: number) => setSelectedIndices(p => ({...p, shoes: i})) };
-      default: return null;
+  // Determine if an item is currently selected
+  const isSelected = (item: WardrobePiece) => {
+    switch (item.category) {
+      case 'hat': return currentHat.id === item.id;
+      case 'layer': return currentLayer.id === item.id;
+      case 'top': return currentTop.id === item.id;
+      case 'pants': return currentPants.id === item.id;
+      case 'shoes': return currentShoes.id === item.id;
+      default: return false;
     }
   };
 
-  const activeData = getActiveCategoryData();
-
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-6">
-      {/* LEFT: Visual Mannequin (Interactive) */}
-      <div className="flex-1 bg-card/30 border border-border/50 rounded-3xl relative overflow-hidden backdrop-blur-sm flex items-center justify-center p-8 lg:p-12 transition-all duration-500">
-        {/* Background Ambient Light */}
-        <div 
-          className="absolute inset-0 opacity-20 transition-colors duration-700 blur-3xl"
-          style={{ 
-            background: `radial-gradient(circle at center, ${currentLayer.colorHex !== 'transparent' ? currentLayer.colorHex : currentTop.colorHex} 0%, transparent 70%)` 
-          }} 
-        />
-
-        <div className="relative z-10 flex flex-col items-center w-full max-w-[280px] gap-1">
-          {/* HAT */}
-          <div 
-            onClick={() => setActiveCategory('hat')}
-            className={cn(
-              "w-24 h-16 cursor-pointer transition-transform hover:scale-105 active:scale-95",
-              activeCategory === 'hat' && "ring-2 ring-wardrobe-saffron ring-offset-2 ring-offset-background rounded-lg"
-            )}
-          >
-            <HatIcon color={currentHat.colorHex} />
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-8">
+      
+      {/* LEFT: The Mirror (Sticky Sidebar) */}
+      <aside className="w-full lg:w-[380px] shrink-0 flex flex-col gap-4">
+        <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full">
+          {/* Header */}
+          <div className="p-4 border-b border-border/50 bg-muted/20 flex justify-between items-center">
+            <h2 className="font-semibold tracking-tight text-lg">Current Fit</h2>
+            <div className="flex gap-2">
+              <Button variant="ghost" size="icon" onClick={randomize} className="h-8 w-8 hover:bg-background/50">
+                <Shuffle className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
 
-          {/* TORSO (Layer + Top) */}
-          <div className="relative w-full h-48 flex justify-center -mt-2">
-            {/* Top (Underneath) */}
-            <div 
-              onClick={() => setActiveCategory('top')}
-              className={cn(
-                "absolute top-2 w-32 h-40 z-0 cursor-pointer transition-transform hover:scale-105",
-                activeCategory === 'top' && "ring-2 ring-wardrobe-saffron ring-offset-2 ring-offset-background rounded-lg z-20"
-              )}
-            >
-              <TopIcon color={currentTop.colorHex} />
-            </div>
+          {/* Visual Stack / Mannequin */}
+          <div className="relative flex-1 bg-gradient-to-b from-background to-muted/30 p-6 flex items-center justify-center min-h-[300px]">
+             <div className="flex flex-col items-center w-full max-w-[200px] gap-0.5 relative z-10">
+                {/* Hat */}
+                <div className="w-24 h-20 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
+                  <HatIcon color={currentHat.colorHex} />
+                </div>
+                
+                {/* Torso Cluster */}
+                <div className="relative w-full h-48 flex justify-center -mt-4">
+                   <div className="absolute top-2 w-32 h-40 z-0 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
+                     <TopIcon color={currentTop.colorHex} />
+                   </div>
+                   {currentLayer.name !== 'No Layer' && (
+                     <div className="absolute top-0 w-40 h-48 z-10 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
+                       <LayerIcon color={currentLayer.colorHex} />
+                     </div>
+                   )}
+                </div>
 
-            {/* Layer (Over) */}
-            {currentLayer.name !== 'No Layer' && (
-              <div 
-                onClick={() => setActiveCategory('layer')}
-                className={cn(
-                  "absolute top-0 w-40 h-48 z-10 cursor-pointer transition-transform hover:scale-105",
-                  activeCategory === 'layer' && "ring-2 ring-wardrobe-saffron ring-offset-2 ring-offset-background rounded-lg z-20"
-                )}
-              >
-                <LayerIcon color={currentLayer.colorHex} />
+                {/* Pants */}
+                <div className="w-36 h-48 -mt-6 z-0 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
+                  <PantsIcon color={currentPants.colorHex} />
+                </div>
+
+                {/* Shoes */}
+                <div className="w-40 h-20 -mt-4 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
+                  <ShoesIcon color={currentShoes.colorHex} />
+                </div>
+             </div>
+
+             {/* Background Glow */}
+             <div 
+               className="absolute inset-0 opacity-20 blur-3xl pointer-events-none transition-colors duration-700"
+               style={{ 
+                 background: `radial-gradient(circle at center, ${currentLayer.colorHex !== 'transparent' ? currentLayer.colorHex : currentTop.colorHex} 0%, transparent 70%)` 
+               }} 
+             />
+          </div>
+
+          {/* Quick Stats / Footer */}
+          <div className="p-4 bg-card border-t border-border/50 space-y-3">
+            {itemsNeeded > 0 ? (
+              <div className="flex items-center justify-between text-sm">
+                 <span className="text-muted-foreground">To Buy ({itemsNeeded})</span>
+                 <span className="font-bold text-lg text-wardrobe-saffron">${totalCost}</span>
+              </div>
+            ) : (
+              <div className="flex items-center justify-center gap-2 text-green-500 text-sm font-medium py-1">
+                <Check className="h-4 w-4" />
+                <span>You own this look</span>
               </div>
             )}
             
-            {/* Hit area for layer if it's 'No Layer' so you can still select it */}
-            {currentLayer.name === 'No Layer' && (
-               <button 
-                 onClick={() => setActiveCategory('layer')}
-                 className={cn(
-                   "absolute -right-12 top-10 p-2 text-xs text-muted-foreground border border-dashed border-border rounded-md hover:text-foreground hover:border-foreground transition-colors",
-                   activeCategory === 'layer' && "text-wardrobe-saffron border-wardrobe-saffron"
-                 )}
-               >
-                 + Add Layer
-               </button>
-            )}
-          </div>
-
-          {/* PANTS */}
-          <div 
-            onClick={() => setActiveCategory('pants')}
-            className={cn(
-              "w-36 h-48 -mt-4 z-0 cursor-pointer transition-transform hover:scale-105",
-              activeCategory === 'pants' && "ring-2 ring-wardrobe-saffron ring-offset-2 ring-offset-background rounded-lg"
-            )}
-          >
-            <PantsIcon color={currentPants.colorHex} />
-          </div>
-
-          {/* SHOES */}
-          <div 
-            onClick={() => setActiveCategory('shoes')}
-            className={cn(
-              "w-40 h-16 -mt-2 cursor-pointer transition-transform hover:scale-105",
-              activeCategory === 'shoes' && "ring-2 ring-wardrobe-saffron ring-offset-2 ring-offset-background rounded-lg"
-            )}
-          >
-            <ShoesIcon color={currentShoes.colorHex} />
-          </div>
-        </div>
-        
-        {/* Floating Stats */}
-        <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end">
-           <div className="text-xs font-mono text-muted-foreground space-y-1">
-             {itemsNeeded > 0 && (
-               <div className="flex items-center gap-2 text-wardrobe-saffron">
-                 <ShoppingBag className="h-3 w-3" />
-                 <span>{itemsNeeded} items to buy</span>
-               </div>
-             )}
-             {totalCost > 0 && (
-               <div className="text-lg font-bold text-foreground">${totalCost}</div>
-             )}
-           </div>
-           
-           <Button variant="outline" size="icon" onClick={randomize} className="rounded-full h-12 w-12 bg-background/50 backdrop-blur hover:bg-background">
-             <Shuffle className="h-5 w-5" />
-           </Button>
-        </div>
-      </div>
-
-      {/* RIGHT: Selection & Inventory Panel */}
-      <div className="w-full lg:w-[400px] flex flex-col gap-4">
-        <div className="bg-card border border-border/50 rounded-xl flex-1 flex flex-col overflow-hidden shadow-xl">
-          <div className="p-4 border-b border-border/50 flex items-center justify-between bg-muted/20">
-            <h3 className="font-semibold tracking-tight flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-wardrobe-saffron" />
-              {activeCategory ? activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1) : "Select Item"}
-            </h3>
-            <div className="flex gap-1">
-               {['hat', 'layer', 'top', 'pants', 'shoes'].map(c => (
-                 <button 
-                   key={c}
-                   onClick={() => setActiveCategory(c as any)}
-                   className={cn(
-                     "w-2 h-2 rounded-full transition-all",
-                     activeCategory === c ? "bg-foreground scale-125" : "bg-border hover:bg-muted-foreground"
-                   )}
-                   title={c}
-                 />
+            <div className="grid grid-cols-5 gap-1 h-1.5 w-full rounded-full overflow-hidden bg-muted">
+               {currentOutfit.map((item, i) => (
+                 <div key={i} className={cn("h-full", item.owned ? "bg-green-500/50" : "bg-wardrobe-saffron")} />
                ))}
             </div>
           </div>
+        </div>
+        
+        {/* Presets (Mini) */}
+        <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
+           <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Quick Formulas</div>
+           <ScrollArea className="w-full whitespace-nowrap pb-2">
+              <div className="flex gap-2">
+                {PRESETS.map(preset => (
+                  <button
+                    key={preset.name}
+                    onClick={() => applyPreset(preset)}
+                    className="px-3 py-1.5 bg-muted/30 hover:bg-muted border border-border/50 rounded-md text-xs font-medium transition-colors"
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
+           </ScrollArea>
+        </div>
+      </aside>
 
-          <ScrollArea className="flex-1 p-4">
-            {activeData ? (
-              <div className="grid grid-cols-1 gap-3">
-                {activeData.items.map((item, idx) => {
-                  const isSelected = activeData.current === idx;
-                  return (
-                    <motion.div
-                      key={item.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.05 }}
-                      onClick={() => activeData.set(idx)}
-                      className={cn(
-                        "group cursor-pointer rounded-lg border p-3 flex items-center gap-4 transition-all relative overflow-hidden",
-                        isSelected 
-                          ? "bg-accent border-wardrobe-saffron/50 shadow-sm" 
-                          : "bg-card/50 border-border/40 hover:bg-accent/50 hover:border-border"
-                      )}
-                    >
-                      {/* Color Swatch */}
-                      <div 
-                        className="w-10 h-10 rounded-md shadow-inner border border-black/10 shrink-0"
-                        style={{ backgroundColor: item.colorHex }} 
-                      />
-                      
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                           <span className={cn("font-medium text-sm truncate", isSelected ? "text-foreground" : "text-muted-foreground group-hover:text-foreground")}>
-                             {item.name}
-                           </span>
-                           {item.owned ? (
-                             <Check className="h-3 w-3 text-green-500/70" />
-                           ) : (
-                             <span className="text-[10px] px-1.5 py-0.5 bg-wardrobe-saffron/10 text-wardrobe-saffron rounded border border-wardrobe-saffron/20 font-mono">
-                               ${item.price}
-                             </span>
-                           )}
-                        </div>
-                        <div className="text-xs text-muted-foreground/60 truncate mt-0.5">
-                          {item.colorName} • {item.priority ? item.priority.toUpperCase() : 'OWNED'}
-                        </div>
+
+      {/* RIGHT: The Digital Closet (Main Content) */}
+      <main className="flex-1 flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+          
+          {/* Toolbar */}
+          <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4 bg-muted/20">
+            <TabsList className="bg-background/50 p-1 border border-border/50">
+              <TabsTrigger value="all">All</TabsTrigger>
+              <TabsTrigger value="hat">Hats</TabsTrigger>
+              <TabsTrigger value="layer">Layers</TabsTrigger>
+              <TabsTrigger value="top">Tops</TabsTrigger>
+              <TabsTrigger value="pants">Pants</TabsTrigger>
+              <TabsTrigger value="shoes">Shoes</TabsTrigger>
+            </TabsList>
+            
+            <div className="relative w-full sm:w-auto">
+              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+              <input 
+                placeholder="Search items..." 
+                className="pl-9 h-9 w-full sm:w-64 rounded-md border border-border bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              />
+            </div>
+          </div>
+
+          {/* Scrollable Grid */}
+          <ScrollArea className="flex-1 bg-background/50">
+             <div className="p-6">
+               <TabsContent value="all" className="mt-0 space-y-8">
+                  {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
+                    <div key={cat}>
+                      <div className="flex items-center gap-2 mb-4">
+                         <h3 className="font-semibold capitalize text-lg">{cat}s</h3>
+                         <Separator className="flex-1" />
                       </div>
-
-                      {isSelected && (
-                        <motion.div 
-                          layoutId="active-check"
-                          className="w-1 h-full absolute left-0 top-0 bg-wardrobe-saffron" 
-                        />
-                      )}
-                    </motion.div>
-                  );
-                })}
-              </div>
-            ) : (
-              <div className="h-full flex items-center justify-center text-muted-foreground">
-                Select a piece on the mannequin to change it.
-              </div>
-            )}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+                        {getCategoryItems(cat).map(item => (
+                          <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+               </TabsContent>
+               
+               {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
+                 <TabsContent key={cat} value={cat} className="mt-0">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+                      {getCategoryItems(cat).map(item => (
+                        <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
+                      ))}
+                    </div>
+                 </TabsContent>
+               ))}
+             </div>
           </ScrollArea>
-        </div>
+        </Tabs>
+      </main>
 
-        {/* Presets Quick Access */}
-        <div className="bg-card border border-border/50 rounded-xl p-4 shrink-0">
-           <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Quick Formulas</h4>
-           <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-              {PRESETS.map(preset => (
-                <button
-                  key={preset.name}
-                  onClick={() => applyPreset(preset, hats, layers, tops, pants, shoes, setSelectedIndices)}
-                  className="shrink-0 px-3 py-2 bg-muted/30 hover:bg-muted border border-border/50 rounded-md text-xs font-medium transition-colors whitespace-nowrap"
-                >
-                  {preset.name}
-                </button>
-              ))}
-           </div>
-        </div>
-      </div>
     </div>
   );
 }
 
-// Helper to apply preset
-function applyPreset(
-  preset: Preset, 
-  hats: WardrobePiece[], 
-  layers: WardrobePiece[], 
-  tops: WardrobePiece[], 
-  pants: WardrobePiece[], 
-  shoes: WardrobePiece[],
-  setIndices: any
-) {
-  const h = hats.findIndex(i => i.id === preset.pieces.hat);
-  const l = layers.findIndex(i => i.id === preset.pieces.layer);
-  const t = tops.findIndex(i => i.id === preset.pieces.top);
-  const p = pants.findIndex(i => i.id === preset.pieces.pants);
-  const s = shoes.findIndex(i => i.id === preset.pieces.shoes);
+// Individual Item Card Component
+function ItemCard({ item, selected, onClick }: { item: WardrobePiece, selected: boolean, onClick: () => void }) {
+  return (
+    <div 
+      onClick={onClick}
+      className={cn(
+        "group relative flex flex-col gap-3 p-3 rounded-xl border transition-all cursor-pointer overflow-hidden",
+        selected 
+          ? "bg-accent border-wardrobe-saffron/50 shadow-md ring-1 ring-wardrobe-saffron/20" 
+          : "bg-card hover:bg-accent/50 border-border/40 hover:border-border hover:shadow-sm"
+      )}
+    >
+      {/* Color Preview Area */}
+      <div 
+        className="w-full aspect-[4/3] rounded-lg relative overflow-hidden shadow-inner border border-black/5"
+        style={{ backgroundColor: item.colorHex }}
+      >
+         {selected && (
+           <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[1px]">
+             <Check className="h-6 w-6 text-white drop-shadow-md" />
+           </div>
+         )}
+         
+         {/* Texture overlay */}
+         <div className="absolute inset-0 opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] pointer-events-none mix-blend-overlay" />
+      </div>
 
-  setIndices({
-    hat: h !== -1 ? h : 0,
-    layer: l !== -1 ? l : layers.findIndex(i => i.name === 'No Layer'),
-    top: t !== -1 ? t : 0,
-    pants: p !== -1 ? p : 0,
-    shoes: s !== -1 ? s : 0,
-  });
+      {/* Details */}
+      <div className="flex flex-col gap-0.5">
+         <div className="flex justify-between items-start gap-2">
+           <span className={cn("font-medium text-sm leading-tight line-clamp-1", selected ? "text-foreground" : "text-foreground/90")}>
+             {item.name}
+           </span>
+         </div>
+         
+         <div className="flex items-center justify-between mt-1">
+            <span className="text-xs text-muted-foreground capitalize">{item.colorName}</span>
+            
+            {item.owned ? (
+              <Badge variant="secondary" className="text-[10px] px-1.5 h-5 bg-green-500/10 text-green-600 hover:bg-green-500/20 border-0">
+                Owned
+              </Badge>
+            ) : (
+              <Badge variant="outline" className="text-[10px] px-1.5 h-5 border-wardrobe-saffron/30 text-wardrobe-saffron bg-wardrobe-saffron/5">
+                ${item.price}
+              </Badge>
+            )}
+         </div>
+      </div>
+    </div>
+  );
 }
