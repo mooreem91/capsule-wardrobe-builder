@@ -5,10 +5,12 @@ import { Card } from "@/components/ui/card";
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Shuffle } from "lucide-react";
+import { HatIcon, LayerIcon, TopIcon, PantsIcon, ShoesIcon } from "@/components/outfit/ClothingIcons";
+import { cn } from "@/lib/utils";
 
 export default function GeneratorPage() {
   const [page, setPage] = useState(1);
-  const ITEMS_PER_PAGE = 20;
+  const ITEMS_PER_PAGE = 12; // Reduced for larger cards
 
   const hats = WARDROBE_DATA.filter(i => i.category === 'hat');
   const layers = WARDROBE_DATA.filter(i => i.category === 'layer');
@@ -21,7 +23,6 @@ export default function GeneratorPage() {
     const combos: WardrobePiece[][] = [];
     
     // Nested loops to generate all combinations
-    // Limit to a reasonable number for the demo if needed, but 192 isn't huge for JS
     for (const h of hats) {
       for (const l of layers) {
         for (const t of tops) {
@@ -30,7 +31,6 @@ export default function GeneratorPage() {
               // Filtering Logic
               
               // 1. Clashing Colors
-              // Don't wear navy on navy unless intentional (monochrome) - Prompt says "navy on navy" is bad pairing
               if (l.colorName === 'Navy' && p.colorName === 'Navy') continue;
               if (t.colorName === 'Navy' && p.colorName === 'Navy' && l.name === 'No Layer') continue;
 
@@ -38,11 +38,9 @@ export default function GeneratorPage() {
               if (l.colorName === 'Olive' && p.colorName === 'Olive') continue;
               if (t.colorName === 'Olive' && p.colorName === 'Olive' && l.name === 'No Layer') continue;
 
-              // Same color layer + top (usually looks weird if exact match but not a set)
+              // Same color layer + top
               if (l.name !== 'No Layer' && l.colorHex === t.colorHex) continue;
 
-              // Saffron should probably not be paired with Wine (too busy?) - User didn't specify, but let's keep it simple
-              
               combos.push([h, l, t, p, s]);
             }
           }
@@ -50,7 +48,7 @@ export default function GeneratorPage() {
       }
     }
     
-    // Shuffle the combos for better variety in display
+    // Shuffle
     return combos.sort(() => Math.random() - 0.5);
   }, []);
 
@@ -60,7 +58,7 @@ export default function GeneratorPage() {
   return (
     <AppLayout>
       <div className="space-y-8">
-         <div className="flex justify-between items-end">
+         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
             <div>
               <h1 className="text-3xl font-bold tracking-tight mb-2">Outfit Generator</h1>
               <p className="text-muted-foreground">
@@ -72,7 +70,7 @@ export default function GeneratorPage() {
             </Button>
          </div>
 
-         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
            {currentItems.map((combo, idx) => (
              <OutfitCard key={idx} pieces={combo} />
            ))}
@@ -107,34 +105,56 @@ function OutfitCard({ pieces }: { pieces: WardrobePiece[] }) {
   const [hat, layer, top, pant, shoe] = pieces;
   
   return (
-    <Card className="overflow-hidden border-border/50 hover:border-wardrobe-saffron/50 transition-colors group">
-      <div className="flex flex-col h-48">
-        {/* Stack Visualization */}
-        <div className="h-6 w-full" style={{ backgroundColor: hat.colorHex }} title={hat.name} />
-        
-        <div className="flex-1 w-full relative" style={{ backgroundColor: layer.colorHex }} title={layer.name}>
-           {layer.name !== 'No Layer' && (
-             <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-1/3 h-[80%] top-[10%] bg-black/10">
-                <div className="w-full h-full" style={{ backgroundColor: top.colorHex }} />
-             </div>
-           )}
-           {layer.name === 'No Layer' && (
-             <div className="w-full h-full" style={{ backgroundColor: top.colorHex }} />
-           )}
+    <Card className="overflow-hidden border-border/50 hover:border-wardrobe-saffron/50 transition-all duration-300 hover:shadow-lg group bg-card/50 hover:bg-card flex flex-col h-full">
+      {/* Visual Stack Mini */}
+      <div className="relative flex-1 min-h-[220px] flex items-center justify-center bg-gradient-to-b from-muted/10 to-muted/30 p-4">
+        <div className="flex flex-col items-center w-full max-w-[140px] scale-75 origin-center gap-0.5">
+           {/* Hat */}
+           <div className="w-20 h-12">
+             <HatIcon color={hat.colorHex} />
+           </div>
+           
+           {/* Torso */}
+           <div className="relative w-full h-40 flex justify-center -mt-2">
+              <div className="absolute top-2 w-24 h-32 z-0">
+                <TopIcon color={top.colorHex} />
+              </div>
+              {layer.name !== 'No Layer' && (
+                <div className="absolute top-0 w-32 h-40 z-10">
+                  <LayerIcon color={layer.colorHex} />
+                </div>
+              )}
+           </div>
+           
+           {/* Pants */}
+           <div className="w-28 h-40 -mt-4 z-0">
+             <PantsIcon color={pant.colorHex} />
+           </div>
+           
+           {/* Shoes */}
+           <div className="w-32 h-12 -mt-2">
+             <ShoesIcon color={shoe.colorHex} />
+           </div>
         </div>
-        
-        <div className="h-16 w-full" style={{ backgroundColor: pant.colorHex }} title={pant.name} />
-        <div className="h-6 w-full" style={{ backgroundColor: shoe.colorHex }} title={shoe.name} />
       </div>
       
-      <div className="p-3 bg-card">
-        <div className="text-xs font-medium text-muted-foreground mb-1">
-          {layer.name !== 'No Layer' ? layer.name : top.name} + {pant.name}
+      <div className="p-4 border-t border-border/50">
+        <div className="text-sm font-medium text-foreground mb-2">
+          {layer.name !== 'No Layer' ? layer.name : top.name}
+          <span className="text-muted-foreground font-normal"> + </span>
+          {pant.name}
         </div>
-        <div className="flex gap-1 flex-wrap">
-          {pieces.filter(p => !p.owned).length > 0 && (
-            <span className="text-[10px] px-1.5 py-0.5 rounded bg-wardrobe-saffron/10 text-wardrobe-saffron border border-wardrobe-saffron/20">
-              Need {pieces.filter(p => !p.owned).length} items
+        
+        <div className="flex gap-2 flex-wrap">
+          {pieces.filter(p => !p.owned).length > 0 ? (
+             pieces.filter(p => !p.owned).map((p, i) => (
+               <span key={i} className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-wardrobe-saffron/10 text-wardrobe-saffron border border-wardrobe-saffron/20 uppercase">
+                 NEED {p.category}
+               </span>
+             ))
+          ) : (
+            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-green-500/10 text-green-500 border border-green-500/20 uppercase flex items-center gap-1">
+              Full Fit Owned
             </span>
           )}
         </div>
