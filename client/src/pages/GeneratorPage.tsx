@@ -110,30 +110,30 @@ function OutfitCard({ pieces }: { pieces: WardrobePiece[] }) {
       <div className="relative flex-1 min-h-[220px] flex items-center justify-center bg-gradient-to-b from-muted/10 to-muted/30 p-4">
         <div className="flex flex-col items-center w-full max-w-[140px] scale-75 origin-center gap-0.5">
            {/* Hat */}
-           <div className="w-20 h-12">
-             <HatIcon color={hat.colorHex} />
+           <div className="w-20 h-12 flex items-end justify-center">
+             <HatIcon id={hat.id} />
            </div>
            
            {/* Torso */}
            <div className="relative w-full h-40 flex justify-center -mt-2">
               <div className="absolute top-2 w-24 h-32 z-0">
-                <TopIcon color={top.colorHex} />
+                <TopIcon id={top.id} />
               </div>
               {layer.name !== 'No Layer' && (
                 <div className="absolute top-0 w-32 h-40 z-10">
-                  <LayerIcon color={layer.colorHex} />
+                  <LayerIcon id={layer.id} />
                 </div>
               )}
            </div>
            
            {/* Pants */}
            <div className="w-28 h-40 -mt-4 z-0">
-             <PantsIcon color={pant.colorHex} />
+             <PantsIcon id={pant.id} />
            </div>
            
            {/* Shoes */}
            <div className="w-32 h-12 -mt-2">
-             <ShoesIcon color={shoe.colorHex} />
+             <ShoesIcon id={shoe.id} />
            </div>
         </div>
       </div>

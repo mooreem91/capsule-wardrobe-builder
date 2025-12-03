@@ -118,32 +118,32 @@ export function OutfitBuilder() {
                 
                 {/* Hat Area */}
                 <div className="w-28 h-20 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
-                  <HatIcon color={currentHat.colorHex} className="w-full h-full" />
+                  <HatIcon id={currentHat.id} className="w-full h-full" />
                 </div>
                 
                 {/* Torso Area */}
                 <div className="relative w-full h-48 shrink-0 flex justify-center items-center -mt-2">
                    {/* Base Layer (T-Shirt) */}
                    <div className="absolute w-40 h-48 z-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
-                     <TopIcon color={currentTop.colorHex} className="w-full h-full" />
+                     <TopIcon id={currentTop.id} className="w-full h-full" />
                    </div>
                    
                    {/* Outer Layer (Jacket) */}
                    {currentLayer.name !== 'No Layer' && (
                      <div className="absolute w-48 h-52 z-10 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
-                       <LayerIcon color={currentLayer.colorHex} className="w-full h-full" />
+                       <LayerIcon id={currentLayer.id} className="w-full h-full" />
                      </div>
                    )}
                 </div>
 
                 {/* Pants Area */}
                 <div className="w-32 h-56 shrink-0 flex items-start justify-center -mt-4 z-0 transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
-                  <PantsIcon color={currentPants.colorHex} className="w-full h-full" />
+                  <PantsIcon id={currentPants.id} className="w-full h-full" />
                 </div>
 
                 {/* Shoes Area */}
                 <div className="w-48 h-20 shrink-0 flex items-start justify-center -mt-6 z-10 transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
-                  <ShoesIcon color={currentShoes.colorHex} className="w-full h-full" />
+                  <ShoesIcon id={currentShoes.id} className="w-full h-full" />
                 </div>
              </div>
 
@@ -272,17 +272,22 @@ function ItemCard({ item, selected, onClick }: { item: WardrobePiece, selected: 
     >
       {/* Color Preview Area */}
       <div 
-        className="w-full aspect-[4/3] rounded-lg relative overflow-hidden shadow-inner border border-black/5"
-        style={{ backgroundColor: item.colorHex }}
+        className="w-full aspect-[4/3] rounded-lg relative overflow-hidden shadow-inner border border-black/5 bg-white"
       >
+         {/* Display specific icon for this item type */}
+         <div className="absolute inset-0 p-2 flex items-center justify-center">
+           {item.category === 'hat' && <HatIcon id={item.id} className="w-full h-full" />}
+           {item.category === 'layer' && <LayerIcon id={item.id} className="w-full h-full" />}
+           {item.category === 'top' && <TopIcon id={item.id} className="w-full h-full" />}
+           {item.category === 'pants' && <PantsIcon id={item.id} className="w-full h-full" />}
+           {item.category === 'shoes' && <ShoesIcon id={item.id} className="w-full h-full" />}
+         </div>
+
          {selected && (
            <div className="absolute inset-0 flex items-center justify-center bg-black/10 backdrop-blur-[1px]">
              <Check className="h-6 w-6 text-white drop-shadow-md" />
            </div>
          )}
-         
-         {/* Texture overlay */}
-         <div className="absolute inset-0 opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] pointer-events-none mix-blend-overlay" />
       </div>
 
       {/* Details */}
