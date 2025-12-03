@@ -16,8 +16,7 @@ interface ClothingIconProps {
 }
 
 // Helper component to process the white-on-white image into a colored-on-transparent one
-// Since we generated WHITE items, we can use Multiply blending to color them.
-const RecolorableImage = ({ src, color, className, scale = 1 }: { src: string, color: string, className?: string, scale?: number }) => {
+const RecolorableImage = ({ src, color, className, scale = 1, category }: { src: string, color: string, className?: string, scale?: number, category?: string }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [processedSrc, setProcessedSrc] = useState<string>("");
 
@@ -48,37 +47,60 @@ const RecolorableImage = ({ src, color, className, scale = 1 }: { src: string, c
 
       // Background removal threshold (white background)
       const bgThreshold = 245;
+      
+      // Determine if the target color is very dark (like black/navy)
+      const isTargetDark = (r + g + b) / 3 < 50;
+
+      // Specular intensity: How much original white highlight to preserve?
+      // For dark items, we need MORE specular reflection to see texture.
+      const specularStrength = isTargetDark ? 0.25 : 0.05; 
 
       for (let i = 0; i < data.length; i += 4) {
         const red = data[i];
         const green = data[i + 1];
         const blue = data[i + 2];
-        // const alpha = data[i + 3];
-
-        // Calculate brightness
+        
+        // Calculate brightness of original pixel
         const brightness = (red + green + blue) / 3;
 
         if (brightness > bgThreshold) {
           // Make background transparent
           data[i + 3] = 0;
         } else {
-          // Multiply Blend Mode
-          // Result = (Source * Target) / 255
-          // This preserves the shadows/highlights of the original white fabric
-          // while tinting it to the target color.
+          // Improved Blending Logic for Texture Preservation:
           
-          data[i] = (red * r) / 255;
-          data[i + 1] = (green * g) / 255;
-          data[i + 2] = (blue * b) / 255;
+          // 1. Multiply Base: Tint the fabric
+          // (Source * Target) / 255
+          let newR = (red * r) / 255;
+          let newG = (green * g) / 255;
+          let newB = (blue * b) / 255;
+
+          // 2. Specular Highlight Preservation
+          // Add a portion of the original brightness back on top.
+          // This ensures folds, creases, and lighting highlights remain visible even on black.
+          newR += red * specularStrength;
+          newG += green * specularStrength;
+          newB += blue * specularStrength;
           
-          // No need to change alpha, keep original opacity/shadows
+          // Special Handling for Shoes (Try to keep soles somewhat lighter if they are very bright in original?)
+          // This is a heuristic: if original was PURE white (240-255) and we are coloring it black, 
+          // it might be a sole. Let's boost it a bit more.
+          if (category === 'shoes' && brightness > 220 && isTargetDark) {
+             newR += 40; 
+             newG += 40; 
+             newB += 40;
+          }
+
+          data[i] = Math.min(255, newR);
+          data[i + 1] = Math.min(255, newG);
+          data[i + 2] = Math.min(255, newB);
         }
       }
       
       ctx.putImageData(imgData, 0, 0);
       setProcessedSrc(canvas.toDataURL());
     };
-  }, [src, color]);
+  }, [src, color, category]);
 
   return (
     <>
@@ -99,30 +121,31 @@ const RecolorableImage = ({ src, color, className, scale = 1 }: { src: string, c
 
 export const HatIcon = ({ color, className }: ClothingIconProps) => (
   <div className={className}>
-    <RecolorableImage src={hatImg} color={color} scale={1.0} />
+    <RecolorableImage src={hatImg} color={color} scale={1.1} category="hat" />
   </div>
 );
 
 export const TopIcon = ({ color, className }: ClothingIconProps) => (
   <div className={className}>
-    <RecolorableImage src={topImg} color={color} scale={1.0} />
+    <RecolorableImage src={topImg} color={color} scale={1.0} category="top" />
   </div>
 );
 
 export const LayerIcon = ({ color, className }: ClothingIconProps) => (
   <div className={className}>
-    <RecolorableImage src={layerImg} color={color} scale={1.0} />
+    <RecolorableImage src={layerImg} color={color} scale={1.05} category="layer" />
   </div>
 );
 
 export const PantsIcon = ({ color, className }: ClothingIconProps) => (
   <div className={className}>
-    <RecolorableImage src={pantsImg} color={color} scale={1.0} />
+    {/* Increased scale significantly as requested */}
+    <RecolorableImage src={pantsImg} color={color} scale={1.4} category="pants" />
   </div>
 );
 
 export const ShoesIcon = ({ color, className }: ClothingIconProps) => (
   <div className={className}>
-    <RecolorableImage src={shoesImg} color={color} scale={1.0} />
+    <RecolorableImage src={shoesImg} color={color} scale={1.1} category="shoes" />
   </div>
 );
