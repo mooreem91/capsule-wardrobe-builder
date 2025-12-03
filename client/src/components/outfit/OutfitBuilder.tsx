@@ -3,8 +3,7 @@ import { useState } from "react";
 import { WARDROBE_DATA, WardrobePiece, PRESETS, Preset } from "@/lib/data";
 import { HatIcon, LayerIcon, TopIcon, PantsIcon, ShoesIcon } from "./ClothingIcons";
 import { Button } from "@/components/ui/button";
-import { Shuffle, Save, ShoppingBag, Check, Search, SlidersHorizontal, Plus } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Shuffle, Check, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -97,13 +96,13 @@ export function OutfitBuilder() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-8">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-8 overflow-hidden">
       
       {/* LEFT: The Mirror (Sticky Sidebar) */}
-      <aside className="w-full lg:w-[380px] shrink-0 flex flex-col gap-4">
+      <aside className="w-full lg:w-[400px] shrink-0 flex flex-col gap-4 h-full">
         <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full">
           {/* Header */}
-          <div className="p-4 border-b border-border/50 bg-muted/20 flex justify-between items-center">
+          <div className="p-4 border-b border-border/50 bg-muted/20 flex justify-between items-center shrink-0">
             <h2 className="font-semibold tracking-tight text-lg">Current Fit</h2>
             <div className="flex gap-2">
               <Button variant="ghost" size="icon" onClick={randomize} className="h-8 w-8 hover:bg-background/50">
@@ -113,33 +112,38 @@ export function OutfitBuilder() {
           </div>
 
           {/* Visual Stack / Mannequin */}
-          <div className="relative flex-1 bg-gradient-to-b from-background to-muted/30 p-6 flex items-center justify-center min-h-[300px]">
-             <div className="flex flex-col items-center w-full max-w-[200px] gap-0.5 relative z-10">
-                {/* Hat */}
-                <div className="w-24 h-20 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
-                  <HatIcon color={currentHat.colorHex} />
+          <div className="relative flex-1 bg-gradient-to-b from-background to-muted/30 p-6 flex items-center justify-center min-h-0 overflow-hidden">
+             {/* Mannequin Container - Flex Column for vertical stacking */}
+             <div className="flex flex-col items-center w-full max-w-[240px] h-full justify-center gap-1 relative z-10">
+                
+                {/* Hat Area */}
+                <div className="w-28 h-20 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
+                  <HatIcon color={currentHat.colorHex} className="w-full h-full" />
                 </div>
                 
-                {/* Torso Cluster */}
-                <div className="relative w-full h-48 flex justify-center -mt-4">
-                   <div className="absolute top-2 w-32 h-40 z-0 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
-                     <TopIcon color={currentTop.colorHex} />
+                {/* Torso Area */}
+                <div className="relative w-full h-48 shrink-0 flex justify-center items-center -mt-2">
+                   {/* Base Layer (T-Shirt) */}
+                   <div className="absolute w-40 h-48 z-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
+                     <TopIcon color={currentTop.colorHex} className="w-full h-full" />
                    </div>
+                   
+                   {/* Outer Layer (Jacket) */}
                    {currentLayer.name !== 'No Layer' && (
-                     <div className="absolute top-0 w-40 h-48 z-10 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
-                       <LayerIcon color={currentLayer.colorHex} />
+                     <div className="absolute w-48 h-52 z-10 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
+                       <LayerIcon color={currentLayer.colorHex} className="w-full h-full" />
                      </div>
                    )}
                 </div>
 
-                {/* Pants */}
-                <div className="w-36 h-48 -mt-6 z-0 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
-                  <PantsIcon color={currentPants.colorHex} />
+                {/* Pants Area */}
+                <div className="w-32 h-56 shrink-0 flex items-start justify-center -mt-4 z-0 transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
+                  <PantsIcon color={currentPants.colorHex} className="w-full h-full" />
                 </div>
 
-                {/* Shoes */}
-                <div className="w-40 h-20 -mt-4 transition-all duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
-                  <ShoesIcon color={currentShoes.colorHex} />
+                {/* Shoes Area */}
+                <div className="w-48 h-20 shrink-0 flex items-start justify-center -mt-6 z-10 transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
+                  <ShoesIcon color={currentShoes.colorHex} className="w-full h-full" />
                 </div>
              </div>
 
@@ -153,7 +157,7 @@ export function OutfitBuilder() {
           </div>
 
           {/* Quick Stats / Footer */}
-          <div className="p-4 bg-card border-t border-border/50 space-y-3">
+          <div className="p-4 bg-card border-t border-border/50 space-y-3 shrink-0 relative z-20">
             {itemsNeeded > 0 ? (
               <div className="flex items-center justify-between text-sm">
                  <span className="text-muted-foreground">To Buy ({itemsNeeded})</span>
@@ -173,34 +177,16 @@ export function OutfitBuilder() {
             </div>
           </div>
         </div>
-        
-        {/* Presets (Mini) */}
-        <div className="bg-card border border-border/50 rounded-xl p-4 shadow-sm">
-           <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">Quick Formulas</div>
-           <ScrollArea className="w-full whitespace-nowrap pb-2">
-              <div className="flex gap-2">
-                {PRESETS.map(preset => (
-                  <button
-                    key={preset.name}
-                    onClick={() => applyPreset(preset)}
-                    className="px-3 py-1.5 bg-muted/30 hover:bg-muted border border-border/50 rounded-md text-xs font-medium transition-colors"
-                  >
-                    {preset.name}
-                  </button>
-                ))}
-              </div>
-           </ScrollArea>
-        </div>
       </aside>
 
 
       {/* RIGHT: The Digital Closet (Main Content) */}
-      <main className="flex-1 flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col">
+      <main className="flex-1 flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl h-full">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col h-full overflow-hidden">
           
           {/* Toolbar */}
-          <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4 bg-muted/20">
-            <TabsList className="bg-background/50 p-1 border border-border/50">
+          <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4 bg-muted/20 shrink-0">
+            <TabsList className="bg-background/50 p-1 border border-border/50 overflow-x-auto w-full sm:w-auto justify-start">
               <TabsTrigger value="all">All</TabsTrigger>
               <TabsTrigger value="hat">Hats</TabsTrigger>
               <TabsTrigger value="layer">Layers</TabsTrigger>
@@ -218,36 +204,53 @@ export function OutfitBuilder() {
             </div>
           </div>
 
+          {/* Presets Quick Bar */}
+          <div className="px-4 py-2 border-b border-border/50 bg-background/50 shrink-0 overflow-x-auto">
+             <div className="flex gap-2 min-w-max">
+                <span className="text-xs font-medium text-muted-foreground py-1.5 mr-2">Presets:</span>
+                {PRESETS.map(preset => (
+                  <button
+                    key={preset.name}
+                    onClick={() => applyPreset(preset)}
+                    className="px-3 py-1 bg-muted/30 hover:bg-muted border border-border/50 rounded-full text-xs font-medium transition-colors"
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+             </div>
+          </div>
+
           {/* Scrollable Grid */}
-          <ScrollArea className="flex-1 bg-background/50">
-             <div className="p-6">
-               <TabsContent value="all" className="mt-0 space-y-8">
-                  {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
-                    <div key={cat}>
-                      <div className="flex items-center gap-2 mb-4">
-                         <h3 className="font-semibold capitalize text-lg">{cat}s</h3>
-                         <Separator className="flex-1" />
+          <div className="flex-1 min-h-0">
+            <ScrollArea className="h-full w-full bg-background/50">
+               <div className="p-6 pb-24">
+                 <TabsContent value="all" className="mt-0 space-y-8">
+                    {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
+                      <div key={cat}>
+                        <div className="flex items-center gap-2 mb-4 sticky top-0 bg-background/95 backdrop-blur z-10 py-2 border-b border-border/40">
+                           <h3 className="font-semibold capitalize text-lg">{cat}s</h3>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                          {getCategoryItems(cat).map(item => (
+                            <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
+                          ))}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
+                    ))}
+                 </TabsContent>
+                 
+                 {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
+                   <TabsContent key={cat} value={cat} className="mt-0">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         {getCategoryItems(cat).map(item => (
                           <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
                         ))}
                       </div>
-                    </div>
-                  ))}
-               </TabsContent>
-               
-               {['hat', 'layer', 'top', 'pants', 'shoes'].map(cat => (
-                 <TabsContent key={cat} value={cat} className="mt-0">
-                    <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4">
-                      {getCategoryItems(cat).map(item => (
-                        <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
-                      ))}
-                    </div>
-                 </TabsContent>
-               ))}
-             </div>
-          </ScrollArea>
+                   </TabsContent>
+                 ))}
+               </div>
+            </ScrollArea>
+          </div>
         </Tabs>
       </main>
 
