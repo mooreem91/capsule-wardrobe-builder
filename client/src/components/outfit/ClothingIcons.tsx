@@ -1,5 +1,13 @@
 
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+
+// Import generated assets
+import hatImg from "@assets/generated_images/minimalist_vector_silhouette_of_a_baseball_cap_dad_hat.png";
+import topImg from "@assets/generated_images/minimalist_vector_silhouette_of_a_t-shirt.png";
+import layerImg from "@assets/generated_images/minimalist_vector_silhouette_of_a_bomber_jacket.png";
+import pantsImg from "@assets/generated_images/minimalist_vector_silhouette_of_mens_pants.png";
+import shoesImg from "@assets/generated_images/minimalist_vector_silhouette_of_a_sneaker.png";
 
 interface ClothingIconProps {
   color: string;
@@ -7,76 +15,104 @@ interface ClothingIconProps {
   fill?: boolean;
 }
 
-// Shared SVG Wrapper for consistent sizing and styling
-const IconWrapper = ({ children, className, color, fill }: { children: React.ReactNode } & ClothingIconProps) => (
-  <svg 
-    viewBox="0 0 24 24" 
-    className={cn("w-full h-full transition-all duration-300", className)}
-    style={{ 
-      filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.15))" 
-    }}
-    fill={fill ? color : "none"}
-    stroke={fill ? "none" : "currentColor"}
-    strokeWidth={fill ? "0" : "1.5"}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    {children}
-  </svg>
+// Helper component to process the black-on-white image into a colored-on-transparent one
+const RecolorableImage = ({ src, color, className }: { src: string, color: string, className?: string }) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [processedSrc, setProcessedSrc] = useState<string>("");
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return;
+
+    const img = new Image();
+    img.crossOrigin = "Anonymous";
+    img.src = src;
+    
+    img.onload = () => {
+      canvas.width = img.width;
+      canvas.height = img.height;
+      ctx.drawImage(img, 0, 0);
+      
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imgData.data;
+      
+      // Parse the target color hex to RGB
+      const r = parseInt(color.slice(1, 3), 16);
+      const g = parseInt(color.slice(3, 5), 16);
+      const b = parseInt(color.slice(5, 7), 16);
+
+      for (let i = 0; i < data.length; i += 4) {
+        const red = data[i];
+        const green = data[i + 1];
+        const blue = data[i + 2];
+        const alpha = data[i + 3];
+
+        // Calculate brightness (simple average)
+        const brightness = (red + green + blue) / 3;
+
+        if (brightness > 200) {
+          // It's white/light background -> Make Transparent
+          data[i + 3] = 0;
+        } else {
+          // It's dark content -> Color it
+          data[i] = r;
+          data[i + 1] = g;
+          data[i + 2] = b;
+          // Keep alpha or boost it if it's semi-transparent
+          data[i + 3] = 255; 
+        }
+      }
+      
+      ctx.putImageData(imgData, 0, 0);
+      setProcessedSrc(canvas.toDataURL());
+    };
+  }, [src, color]);
+
+  return (
+    <>
+      <canvas ref={canvasRef} className="hidden" />
+      {processedSrc ? (
+        <img 
+          src={processedSrc} 
+          className={cn("w-full h-full object-contain drop-shadow-md transition-all duration-300", className)} 
+          alt="clothing item" 
+        />
+      ) : (
+        // Fallback/Loading state (show simple box or nothing)
+        <div className="w-full h-full animate-pulse bg-muted/20 rounded-md" />
+      )}
+    </>
+  );
+};
+
+export const HatIcon = ({ color, className }: ClothingIconProps) => (
+  <div className={className}>
+    <RecolorableImage src={hatImg} color={color} />
+  </div>
 );
 
-export const HatIcon = (props: ClothingIconProps) => (
-  <IconWrapper {...props}>
-    {/* Modern Dad Hat / Cap */}
-    <path d="M2 14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v2z" />
-    <path d="M6.5 10a5.5 5.5 0 0 1 11 0V12H6.5V10z" opacity="0.9" />
-    <path d="M12 4.5v1" stroke="rgba(0,0,0,0.2)" strokeWidth="2" />
-  </IconWrapper>
+export const TopIcon = ({ color, className }: ClothingIconProps) => (
+  <div className={className}>
+    <RecolorableImage src={topImg} color={color} />
+  </div>
 );
 
-export const TopIcon = (props: ClothingIconProps) => (
-  <IconWrapper {...props}>
-    {/* Clean T-Shirt */}
-    <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" />
-    {/* Neck detail */}
-    <path d="M9 3a3 3 0 0 0 6 0" fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="1" />
-  </IconWrapper>
+export const LayerIcon = ({ color, className }: ClothingIconProps) => (
+  <div className={className}>
+    <RecolorableImage src={layerImg} color={color} />
+  </div>
 );
 
-export const LayerIcon = (props: ClothingIconProps) => (
-  <IconWrapper {...props}>
-    {/* Bomber / Overshirt */}
-    <path d="M3 7V5c0-1.1.9-2 2-2h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-6" />
-    <path d="M21 7V5c0-1.1-.9-2-2-2h-4a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4a2 2 0 0 0 2-2v-6" />
-    {/* Sleeves */}
-    <path d="M3 7l-2 4" strokeWidth="0" />
-    <path d="M21 7l2 4" strokeWidth="0" />
-    <path d="M5 3L2 8v10a2 2 0 0 0 2 2h2V5H5z" />
-    <path d="M19 3l3 5v10a2 2 0 0 1-2 2h-2V5h3z" />
-  </IconWrapper>
+export const PantsIcon = ({ color, className }: ClothingIconProps) => (
+  <div className={className}>
+    <RecolorableImage src={pantsImg} color={color} />
+  </div>
 );
 
-export const PantsIcon = (props: ClothingIconProps) => (
-  <IconWrapper {...props}>
-    {/* Chino Silhouette */}
-    <path d="M17 2H7a2 2 0 0 0-2 2v19a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-8h2v8a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V4a2 2 0 0 0-2-2z" />
-    <path d="M8 2v3" stroke="rgba(0,0,0,0.1)" strokeWidth="1" />
-    <path d="M16 2v3" stroke="rgba(0,0,0,0.1)" strokeWidth="1" />
-  </IconWrapper>
-);
-
-export const ShoesIcon = (props: ClothingIconProps) => (
-  <IconWrapper {...props}>
-    {/* Modern Low Top Sneaker Profile (Side View mostly or Angled) */}
-    {/* We need two shoes for the mannequin view usually */}
-    <g transform="translate(0.5, 4) scale(0.9)">
-       {/* Left Shoe */}
-       <path d="M2 10c0-4 3-6 7-6h2c3 0 4 3 4 6v4H2v-4z" />
-       <path d="M2 14h13v2H2z" fill="#e5e5e5" />
-       
-       {/* Right Shoe */}
-       <path d="M13 10c0-4 3-6 7-6h2c3 0 4 3 4 6v4H13v-4z" />
-       <path d="M13 14h13v2H13z" fill="#e5e5e5" />
-    </g>
-  </IconWrapper>
+export const ShoesIcon = ({ color, className }: ClothingIconProps) => (
+  <div className={className}>
+    <RecolorableImage src={shoesImg} color={color} />
+  </div>
 );
