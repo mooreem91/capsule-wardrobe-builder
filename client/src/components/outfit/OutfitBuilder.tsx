@@ -96,11 +96,11 @@ export function OutfitBuilder() {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-8rem)] gap-8 overflow-hidden">
+    <div className="flex flex-col lg:flex-row lg:h-[calc(100vh-8rem)] gap-8">
       
       {/* LEFT: The Mirror (Sticky Sidebar) */}
-      <aside className="w-full lg:w-[400px] shrink-0 flex flex-col gap-4 h-full">
-        <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full">
+      <aside className="w-full lg:w-[400px] shrink-0 flex flex-col gap-4 lg:h-full">
+        <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl flex flex-col h-full min-h-[400px]">
           {/* Header */}
           <div className="p-4 border-b border-border/50 bg-muted/20 flex justify-between items-center shrink-0">
             <h2 className="font-semibold tracking-tight text-lg">Current Fit</h2>
@@ -181,8 +181,8 @@ export function OutfitBuilder() {
 
 
       {/* RIGHT: The Digital Closet (Main Content) */}
-      <main className="flex-1 flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl h-full">
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col h-full overflow-hidden">
+      <main className="flex-1 flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-xl lg:h-full min-h-[600px]">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1 flex flex-col lg:h-full overflow-hidden">
           
           {/* Toolbar */}
           <div className="p-4 border-b border-border/50 flex flex-col sm:flex-row justify-between items-center gap-4 bg-muted/20 shrink-0">
