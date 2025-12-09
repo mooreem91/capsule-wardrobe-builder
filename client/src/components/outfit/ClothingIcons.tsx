@@ -1,5 +1,6 @@
 
 import { cn } from "@/lib/utils";
+import { useEffect, useState, useRef } from "react";
 
 // HATS
 import realtreeHat from "@assets/generated_images/realtree_camo_dad_hat_front_view_ghost_mannequin.png";
@@ -49,7 +50,7 @@ const ASSETS: Record<string, string> = {
   'h3': navyHat,
   'h4': blackHat,
   'h5': whiteHat,
-  'h6': navyHat, // Reuse navy for Braves hat for now
+  'h6': navyHat, 
 
   // Layers
   'l1': charcoalOvershirt,
@@ -60,7 +61,6 @@ const ASSETS: Record<string, string> = {
   'l6': greyCrewneck,
   'l7': forestSweater,
   'l8': wineCrewneck,
-  // 'l9' is No Layer (handled separately)
 
   // Tops
   't1': sageTee,
@@ -87,16 +87,79 @@ const ASSETS: Record<string, string> = {
 };
 
 interface ClothingIconProps {
-  id?: string; // Changed from color to id for specific asset lookup
+  id?: string;
   className?: string;
   scale?: number;
 }
 
+// Canvas-based white background removal
+const removeWhiteBackground = (imgSrc: string, threshold = 250): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = imgSrc;
+    
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return reject("Canvas context not supported");
+
+      canvas.width = img.width;
+      canvas.height = img.height;
+      
+      ctx.drawImage(img, 0, 0);
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      
+      // Make white pixels transparent
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        
+        // If pixel is very close to white, make it transparent
+        if (r > threshold && g > threshold && b > threshold) {
+          data[i + 3] = 0; // Set alpha to 0
+        }
+      }
+      
+      ctx.putImageData(imageData, 0, 0);
+      resolve(canvas.toDataURL());
+    };
+    img.onerror = reject;
+  });
+};
+
 const StaticAssetImage = ({ src, className, scale = 1 }: { src: string, className?: string, scale?: number }) => {
+  const [processedSrc, setProcessedSrc] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+    
+    removeWhiteBackground(src)
+      .then(newSrc => {
+        if (mounted) {
+          setProcessedSrc(newSrc);
+          setLoading(false);
+        }
+      })
+      .catch(err => {
+        console.error("Failed to process image transparency", err);
+        if (mounted) setLoading(false);
+      });
+
+    return () => { mounted = false; };
+  }, [src]);
+
+  // While loading, show nothing or a placeholder to avoid "flash" of white box
+  if (loading || !processedSrc) return <div className="w-full h-full animate-pulse bg-muted/10 rounded-lg" />;
+
   return (
     <img 
-      src={src} 
-      className={cn("w-full h-full object-contain mix-blend-multiply transition-all duration-300", className)} 
+      src={processedSrc} 
+      className={cn("w-full h-full object-contain transition-all duration-300", className)} 
       style={{ transform: `scale(${scale})` }}
       alt="clothing item" 
     />
