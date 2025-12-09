@@ -29,9 +29,9 @@ import terracottaTee from "@assets/generated_images/terracotta_t-shirt_flat_lay_
 import oliveTee from "@assets/generated_images/olive_green_t-shirt_flat_lay_photography.png";
 
 // PANTS
-import blackDrawstring from "@assets/generated_images/black_drawstring_pants_flat_lay.png";
-import blackChinos from "@assets/generated_images/black_chinos_flat_lay.png";
-import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_flat_lay.png";
+import blackDrawstring from "@assets/generated_images/black_drawstring_pants_straight_flat_lay.png";
+import blackChinos from "@assets/generated_images/black_chinos_straight_flat_lay.png";
+import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_straight_flat_lay.png";
 
 // SHOES
 import nikeSB from "@assets/generated_images/black_and_white_nike_sb_sneaker_side_profile_photography.png";
