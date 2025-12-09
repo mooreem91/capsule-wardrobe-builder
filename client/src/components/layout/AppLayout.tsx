@@ -13,8 +13,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans selection:bg-wardrobe-saffron selection:text-white">
-      <header className="border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+    <div className="min-h-screen bg-white text-foreground font-sans selection:bg-wardrobe-saffron selection:text-white">
+      <header className="border-b border-border/40 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 sticky top-0 z-50">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-2 font-semibold text-lg tracking-tight">
             <div className="h-6 w-6 bg-wardrobe-saffron rounded-sm" />
