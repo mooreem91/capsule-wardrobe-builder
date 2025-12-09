@@ -29,14 +29,14 @@ import terracottaTee from "@assets/generated_images/terracotta_t-shirt_flat_lay_
 import oliveTee from "@assets/generated_images/olive_green_t-shirt_flat_lay_photography.png";
 
 // PANTS
-import blackDrawstring from "@assets/generated_images/black_drawstring_pants_flat_lay_photography.png";
-import blackChinos from "@assets/generated_images/black_chinos_trousers_flat_lay_photography.png";
-import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_flat_lay_photography.png";
+import blackDrawstring from "@assets/generated_images/black_drawstring_pants_flat_lay.png";
+import blackChinos from "@assets/generated_images/black_chinos_flat_lay.png";
+import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_flat_lay.png";
 
 // SHOES
 import nikeSB from "@assets/generated_images/black_and_white_nike_sb_sneaker_side_profile_photography.png";
 import airForces from "@assets/generated_images/white_nike_air_force_1_sneaker_side_profile_photography.png";
-import blazerLow from "@assets/generated_images/white_nike_blazer_low_sneaker_side_profile_photography.png";
+import blazerLow from "@assets/generated_images/white_nike_blazer_low_with_black_swoosh_side_profile.png";
 import clubC from "@assets/generated_images/white_and_grey_reebok_club_c_sneaker_side_profile_photography.png";
 import courtShot from "@assets/generated_images/white_nike_court_shot_sneaker_side_profile_photography.png";
 import loafers from "@assets/generated_images/black_leather_loafer_side_profile_photography.png";
