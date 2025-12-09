@@ -15,7 +15,7 @@ const MANNEQUIN_PROPORTIONS = {
   hat: {
     height: '14%',      
     width: '60%',      
-    marginBottom: '-4%', 
+    marginBottom: '2%', // Positive margin to lift hat up from shirt
     zIndex: 50,
   },
   layer: {
@@ -33,13 +33,13 @@ const MANNEQUIN_PROPORTIONS = {
   pants: {
     height: '45%',
     width: '75%',
-    marginBottom: '-8%',
+    marginBottom: '-5%', // Less negative overlap to give shoes space
     zIndex: 20,
   },
   shoes: {
     height: '15%',
     width: '75%',
-    zIndex: 10,
+    zIndex: 25, // Higher z-index than pants to sit "in front" if needed, or manage via margin
   },
 };
 
@@ -147,7 +147,7 @@ export function OutfitBuilder() {
           {/* Visual Stack / Mannequin */}
           <div className="relative flex-1 bg-white flex items-center justify-center min-h-0 overflow-hidden">
              {/* Mannequin Container - Percentage Based Layout */}
-             <div className="flex flex-col items-center w-full h-full max-h-[800px] justify-center relative z-10 py-4">
+             <div className="flex flex-col items-center w-full h-full max-h-[700px] justify-center relative z-10 py-4 scale-95 origin-center">
                 
                 {/* Hat */}
                 <div 
