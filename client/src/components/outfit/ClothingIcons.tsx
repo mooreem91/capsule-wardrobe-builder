@@ -96,7 +96,7 @@ const StaticAssetImage = ({ src, className, scale = 1 }: { src: string, classNam
   return (
     <img 
       src={src} 
-      className={cn("w-full h-full object-contain mix-blend-multiply transition-all duration-300", className)} 
+      className={cn("w-full h-full object-contain transition-all duration-300", className)} 
       style={{ transform: `scale(${scale})` }}
       alt="clothing item" 
     />
