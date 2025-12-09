@@ -2,7 +2,7 @@
 import { cn } from "@/lib/utils";
 
 // HATS
-import realtreeHat from "@assets/generated_images/realtree_camo_dad_hat_flat_lay_photography.png";
+import realtreeHat from "@assets/generated_images/realtree_camo_dad_hat_front_view_ghost_mannequin.png";
 import khakiHat from "@assets/generated_images/khaki_dad_hat_flat_lay_photography.png";
 import navyHat from "@assets/generated_images/navy_blue_dad_hat_flat_lay_photography.png";
 import blackHat from "@assets/generated_images/black_dad_hat_flat_lay_photography.png";
@@ -19,7 +19,7 @@ import forestSweater from "@assets/generated_images/forest_green_sweater_flat_la
 import wineCrewneck from "@assets/generated_images/wine_red_crewneck_sweatshirt_flat_lay_photography.png";
 
 // TOPS
-import sageTee from "@assets/generated_images/sage_green_t-shirt_flat_lay_photography.png";
+import sageTee from "@assets/generated_images/sage_green_t-shirt_front_view_ghost_mannequin.png";
 import navyButtonDown from "@assets/generated_images/navy_button_down_shirt_flat_lay_photography.png";
 import tanStriped from "@assets/generated_images/tan_striped_button_up_shirt_flat_lay_photography.png";
 import whiteTee from "@assets/generated_images/white_crew_neck_t-shirt_flat_lay_photography.png";
@@ -29,12 +29,12 @@ import terracottaTee from "@assets/generated_images/terracotta_t-shirt_flat_lay_
 import oliveTee from "@assets/generated_images/olive_green_t-shirt_flat_lay_photography.png";
 
 // PANTS
-import blackDrawstring from "@assets/generated_images/black_drawstring_pants_straight_flat_lay.png";
+import blackDrawstring from "@assets/generated_images/black_drawstring_pants_front_view_ghost_mannequin.png";
 import blackChinos from "@assets/generated_images/black_chinos_straight_flat_lay.png";
 import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_straight_flat_lay.png";
 
 // SHOES
-import nikeSB from "@assets/generated_images/black_and_white_nike_sb_sneaker_side_profile_photography.png";
+import nikeSB from "@assets/generated_images/black_and_white_nike_sb_sneakers_side_view.png";
 import airForces from "@assets/generated_images/white_nike_air_force_1_sneaker_side_profile_photography.png";
 import blazerLow from "@assets/generated_images/white_nike_blazer_low_with_black_swoosh_side_profile.png";
 import clubC from "@assets/generated_images/white_and_grey_reebok_club_c_sneaker_side_profile_photography.png";
@@ -96,7 +96,7 @@ const StaticAssetImage = ({ src, className, scale = 1 }: { src: string, classNam
   return (
     <img 
       src={src} 
-      className={cn("w-full h-full object-contain transition-all duration-300", className)} 
+      className={cn("w-full h-full object-contain mix-blend-multiply transition-all duration-300", className)} 
       style={{ transform: `scale(${scale})` }}
       alt="clothing item" 
     />
@@ -106,7 +106,7 @@ const StaticAssetImage = ({ src, className, scale = 1 }: { src: string, classNam
 export const HatIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <StaticAssetImage src={ASSETS[id]} scale={1.2} />
+      <StaticAssetImage src={ASSETS[id]} scale={1.0} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-full" />
     )}
@@ -126,7 +126,7 @@ export const TopIcon = ({ id, className }: ClothingIconProps) => (
 export const LayerIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <StaticAssetImage src={ASSETS[id]} scale={1.1} />
+      <StaticAssetImage src={ASSETS[id]} scale={1.0} />
     ) : null}
   </div>
 );
@@ -134,7 +134,7 @@ export const LayerIcon = ({ id, className }: ClothingIconProps) => (
 export const PantsIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <StaticAssetImage src={ASSETS[id]} scale={1.4} />
+      <StaticAssetImage src={ASSETS[id]} scale={1.0} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-md" />
     )}
@@ -144,7 +144,7 @@ export const PantsIcon = ({ id, className }: ClothingIconProps) => (
 export const ShoesIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <StaticAssetImage src={ASSETS[id]} scale={1.1} />
+      <StaticAssetImage src={ASSETS[id]} scale={1.0} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-md" />
     )}
