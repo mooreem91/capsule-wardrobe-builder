@@ -113,7 +113,7 @@ export function OutfitBuilder() {
           {/* Visual Stack / Mannequin */}
           <div className="relative flex-1 bg-white flex items-center justify-center min-h-0 overflow-y-auto">
              {/* Mannequin Container - Flex Column for vertical stacking */}
-             <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-4">
+             <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-0">
                 
                 {/* Hat Area */}
                 <div className="w-full h-28 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
@@ -136,8 +136,8 @@ export function OutfitBuilder() {
                 </div>
 
                 {/* Pants Area */}
-                <div className="w-full h-80 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
-                  <PantsIcon id={currentPants.id} className="w-full h-full max-w-[240px]" />
+                <div className="w-full h-96 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
+                  <PantsIcon id={currentPants.id} className="w-full h-full max-w-[260px]" />
                 </div>
 
                 {/* Shoes Area */}
