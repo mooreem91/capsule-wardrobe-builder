@@ -9,40 +9,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 
-// MANNEQUIN PROPORTIONS CONFIGURATION
-// Based on "Integration Guide" recommendations for realistic layout
-const MANNEQUIN_PROPORTIONS = {
-  hat: {
-    height: '14%',      
-    width: '60%',      
-    marginBottom: '2%', // Reduced gap
-    zIndex: 50,
-  },
-  layer: {
-    height: '35%',
-    width: '90%',
-    marginBottom: '-2%', // Reduced overlap significantly
-    zIndex: 40,
-  },
-  top: {
-    height: '35%',
-    width: '85%',
-    marginBottom: '-2%', // Reduced overlap significantly
-    zIndex: 30,
-  },
-  pants: {
-    height: '45%',
-    width: '75%',
-    marginBottom: '2%', // Small positive gap for shoes
-    zIndex: 20,
-  },
-  shoes: {
-    height: '15%',
-    width: '75%',
-    zIndex: 25, 
-  },
-};
-
 export function OutfitBuilder() {
   // Selection State
   const [selectedIndices, setSelectedIndices] = useState({
@@ -145,88 +111,38 @@ export function OutfitBuilder() {
           </Button>
 
           {/* Visual Stack / Mannequin */}
-          <div className="relative flex-1 bg-white flex items-center justify-center min-h-0 overflow-hidden">
-             {/* Mannequin Container - Percentage Based Layout */}
-             <div className="flex flex-col items-center w-full h-full max-h-[700px] justify-center relative z-10 py-4 scale-95 origin-center">
+          <div className="relative flex-1 bg-white flex items-center justify-center min-h-0 overflow-y-auto">
+             {/* Mannequin Container - Flex Column for vertical stacking */}
+             <div className="flex flex-col items-center w-full justify-center gap-2 relative z-10 py-4">
                 
-                {/* Hat */}
-                <div 
-                  className="relative flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-                  style={{ 
-                    height: MANNEQUIN_PROPORTIONS.hat.height,
-                    width: MANNEQUIN_PROPORTIONS.hat.width,
-                    marginBottom: MANNEQUIN_PROPORTIONS.hat.marginBottom,
-                    zIndex: MANNEQUIN_PROPORTIONS.hat.zIndex
-                  }}
-                  onClick={() => setActiveTab('hat')}
-                >
-                  <HatIcon id={currentHat.id} className="w-full h-full" />
+                {/* Hat Area */}
+                <div className="w-full h-32 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
+                  <HatIcon id={currentHat.id} className="w-full h-full max-w-[200px]" />
                 </div>
                 
-                {/* Torso Group (Layer + Top) */}
-                <div 
-                   className="relative flex items-center justify-center"
-                   style={{
-                      height: MANNEQUIN_PROPORTIONS.top.height,
-                      width: '100%',
-                      marginBottom: MANNEQUIN_PROPORTIONS.top.marginBottom,
-                      zIndex: MANNEQUIN_PROPORTIONS.top.zIndex
-                   }}
-                >
-                   {/* Base Layer (T-Shirt) - Always rendered */}
-                   <div 
-                     className="absolute top-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-                     style={{
-                        height: '100%',
-                        width: MANNEQUIN_PROPORTIONS.top.width,
-                        zIndex: 31
-                     }}
-                     onClick={() => setActiveTab('top')}
-                   >
-                     <TopIcon id={currentTop.id} className="w-full h-full" />
+                {/* Torso Area */}
+                <div className="relative w-full h-64 shrink-0 flex justify-center items-center">
+                   {/* Base Layer (T-Shirt) */}
+                   <div className="absolute w-full h-full z-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
+                     <TopIcon id={currentTop.id} className="w-full h-full max-w-[280px]" />
                    </div>
-
-                   {/* Outer Layer (Jacket) - Optional */}
+                   
+                   {/* Outer Layer (Jacket) */}
                    {currentLayer.name !== 'No Layer' && (
-                     <div 
-                       className="absolute top-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-                       style={{
-                          height: '100%',
-                          width: MANNEQUIN_PROPORTIONS.layer.width,
-                          zIndex: 40 // Higher than shirt
-                       }}
-                       onClick={() => setActiveTab('layer')}
-                     >
-                       <LayerIcon id={currentLayer.id} className="w-full h-full" />
+                     <div className="absolute w-full h-full z-10 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
+                       <LayerIcon id={currentLayer.id} className="w-full h-full max-w-[300px]" />
                      </div>
                    )}
                 </div>
 
-                {/* Pants */}
-                <div 
-                  className="relative flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-                  style={{ 
-                    height: MANNEQUIN_PROPORTIONS.pants.height,
-                    width: MANNEQUIN_PROPORTIONS.pants.width,
-                    marginBottom: MANNEQUIN_PROPORTIONS.pants.marginBottom,
-                    zIndex: MANNEQUIN_PROPORTIONS.pants.zIndex
-                  }}
-                  onClick={() => setActiveTab('pants')}
-                >
-                  <PantsIcon id={currentPants.id} className="w-full h-full" />
+                {/* Pants Area */}
+                <div className="w-full h-80 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
+                  <PantsIcon id={currentPants.id} className="w-full h-full max-w-[240px]" />
                 </div>
 
-                {/* Shoes */}
-                <div 
-                  className="relative flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
-                  style={{ 
-                    height: MANNEQUIN_PROPORTIONS.shoes.height,
-                    width: MANNEQUIN_PROPORTIONS.shoes.width,
-                    zIndex: MANNEQUIN_PROPORTIONS.shoes.zIndex
-                  }}
-                  onClick={() => setActiveTab('shoes')}
-                >
-                  <ShoesIcon id={currentShoes.id} className="w-full h-full" />
+                {/* Shoes Area */}
+                <div className="w-full h-32 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
+                  <ShoesIcon id={currentShoes.id} className="w-full h-full max-w-[280px]" />
                 </div>
              </div>
           </div>
