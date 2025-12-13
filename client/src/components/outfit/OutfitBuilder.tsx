@@ -116,12 +116,12 @@ export function OutfitBuilder() {
              <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-0 scale-[0.65] origin-center">
                 
                 {/* Hat Area */}
-                <div className="w-full h-28 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
+                <div className="w-full h-28 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer z-30 relative" onClick={() => setActiveTab('hat')}>
                   <HatIcon id={currentHat.id} className="w-full h-full max-w-[180px]" />
                 </div>
                 
                 {/* Torso Area */}
-                <div className="relative w-full h-48 shrink-0 flex justify-center items-start -mt-2">
+                <div className="relative w-full h-48 shrink-0 flex justify-center items-start -mt-2 z-20">
                    {/* Base Layer (T-Shirt) */}
                    <div className="absolute w-full h-full z-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
                      <TopIcon id={currentTop.id} className="w-full h-full max-w-[220px]" />
@@ -141,7 +141,7 @@ export function OutfitBuilder() {
                 </div>
 
                 {/* Shoes Area */}
-                <div className="w-full h-48 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('shoes')}>
+                <div className="w-full h-32 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('shoes')}>
                   <ShoesIcon id={currentShoes.id} className="w-full h-full max-w-[220px]" />
                 </div>
              </div>
