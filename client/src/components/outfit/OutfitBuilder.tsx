@@ -15,25 +15,25 @@ const MANNEQUIN_PROPORTIONS = {
   hat: {
     height: '14%',      
     width: '60%',      
-    marginBottom: '8%', // INCREASED GAP: Lifts hat significantly above shirt
+    marginBottom: '2%', // Reduced gap
     zIndex: 50,
   },
   layer: {
     height: '35%',
     width: '90%',
-    marginBottom: '-12%', // Kept overlap for shirt tuck
+    marginBottom: '-2%', // Reduced overlap significantly
     zIndex: 40,
   },
   top: {
     height: '35%',
     width: '85%',
-    marginBottom: '-12%', // Kept overlap for shirt tuck
+    marginBottom: '-2%', // Reduced overlap significantly
     zIndex: 30,
   },
   pants: {
     height: '45%',
     width: '75%',
-    marginBottom: '5%', // POSITIVE GAP: Pushes shoes down, creates clear separation
+    marginBottom: '2%', // Small positive gap for shoes
     zIndex: 20,
   },
   shoes: {
