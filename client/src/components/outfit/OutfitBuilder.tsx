@@ -121,7 +121,7 @@ export function OutfitBuilder() {
                 </div>
                 
                 {/* Torso Area */}
-                <div className="relative w-full h-48 shrink-0 flex justify-center items-start -mt-2 z-20">
+                <div className="relative w-full h-48 shrink-0 flex justify-center items-start mt-4 z-20">
                    {/* Base Layer (T-Shirt) */}
                    <div className="absolute w-full h-full z-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
                      <TopIcon id={currentTop.id} className="w-full h-full max-w-[220px]" />
