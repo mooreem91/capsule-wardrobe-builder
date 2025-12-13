@@ -13,32 +13,32 @@ import { Badge } from "@/components/ui/badge";
 // Based on "Integration Guide" recommendations for realistic layout
 const MANNEQUIN_PROPORTIONS = {
   hat: {
-    height: '12%',      
-    width: '50%',      
-    marginBottom: '4%', // Significant gap to float above
+    height: '14%',      
+    width: '60%',      
+    marginBottom: '8%', // INCREASED GAP: Lifts hat significantly above shirt
     zIndex: 50,
   },
   layer: {
-    height: '32%',
+    height: '35%',
     width: '90%',
-    marginBottom: '-8%',
+    marginBottom: '-12%', // Kept overlap for shirt tuck
     zIndex: 40,
   },
   top: {
-    height: '32%',
-    width: '80%',
-    marginBottom: '-8%',
+    height: '35%',
+    width: '85%',
+    marginBottom: '-12%', // Kept overlap for shirt tuck
     zIndex: 30,
   },
   pants: {
-    height: '42%',
-    width: '70%',
-    marginBottom: '2%', // Positive gap to separate shoes
+    height: '45%',
+    width: '75%',
+    marginBottom: '5%', // POSITIVE GAP: Pushes shoes down, creates clear separation
     zIndex: 20,
   },
   shoes: {
-    height: '12%',
-    width: '70%',
+    height: '15%',
+    width: '75%',
     zIndex: 25, 
   },
 };
