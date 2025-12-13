@@ -94,7 +94,7 @@ interface ClothingIconProps {
 export const HatIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={false} />
+      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={true} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-full" />
     )}
@@ -104,7 +104,7 @@ export const HatIcon = ({ id, className }: ClothingIconProps) => (
 export const TopIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={false} />
+      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={true} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-md" />
     )}
@@ -114,7 +114,7 @@ export const TopIcon = ({ id, className }: ClothingIconProps) => (
 export const LayerIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={false} />
+      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={true} />
     ) : null}
   </div>
 );
@@ -122,7 +122,7 @@ export const LayerIcon = ({ id, className }: ClothingIconProps) => (
 export const PantsIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={false} />
+      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={true} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-md" />
     )}
@@ -132,7 +132,7 @@ export const PantsIcon = ({ id, className }: ClothingIconProps) => (
 export const ShoesIcon = ({ id, className }: ClothingIconProps) => (
   <div className={className}>
     {id && ASSETS[id] ? (
-      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={false} />
+      <SmartClothingImage src={ASSETS[id]} className="w-full h-full" enableAutoCrop={true} />
     ) : (
       <div className="w-full h-full bg-muted/20 rounded-md" />
     )}

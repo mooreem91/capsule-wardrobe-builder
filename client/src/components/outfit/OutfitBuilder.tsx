@@ -116,32 +116,32 @@ export function OutfitBuilder() {
              <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-0">
                 
                 {/* Hat Area */}
-                <div className="w-full h-28 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
+                <div className="w-full h-28 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
                   <HatIcon id={currentHat.id} className="w-full h-full max-w-[180px]" />
                 </div>
                 
                 {/* Torso Area */}
-                <div className="relative w-full h-48 shrink-0 flex justify-center items-center">
+                <div className="relative w-full h-48 shrink-0 flex justify-center items-start -mt-2">
                    {/* Base Layer (T-Shirt) */}
-                   <div className="absolute w-full h-full z-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
+                   <div className="absolute w-full h-full z-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('top')}>
                      <TopIcon id={currentTop.id} className="w-full h-full max-w-[220px]" />
                    </div>
                    
                    {/* Outer Layer (Jacket) */}
                    {currentLayer.name !== 'No Layer' && (
-                     <div className="absolute w-full h-full z-10 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
+                     <div className="absolute w-full h-full z-10 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('layer')}>
                        <LayerIcon id={currentLayer.id} className="w-full h-full max-w-[260px]" />
                      </div>
                    )}
                 </div>
 
                 {/* Pants Area */}
-                <div className="w-full h-96 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('pants')}>
+                <div className="w-full h-96 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('pants')}>
                   <PantsIcon id={currentPants.id} className="w-full h-full max-w-[260px]" />
                 </div>
 
                 {/* Shoes Area */}
-                <div className="w-full h-24 shrink-0 flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('shoes')}>
+                <div className="w-full h-24 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('shoes')}>
                   <ShoesIcon id={currentShoes.id} className="w-full h-full max-w-[220px]" />
                 </div>
              </div>
