@@ -113,7 +113,7 @@ export function OutfitBuilder() {
           {/* Visual Stack / Mannequin */}
           <div className="relative flex-1 bg-white flex items-center justify-center min-h-0 overflow-y-auto">
              {/* Mannequin Container - Flex Column for vertical stacking */}
-             <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-0 scale-[0.65] origin-top">
+             <div className="flex flex-col items-center w-full justify-center gap-0 relative z-10 py-0 scale-[0.65] origin-center">
                 
                 {/* Hat Area */}
                 <div className="w-full h-28 shrink-0 flex items-end justify-center transition-transform duration-300 hover:scale-105 cursor-pointer" onClick={() => setActiveTab('hat')}>
