@@ -141,7 +141,7 @@ export function OutfitBuilder() {
                 </div>
 
                 {/* Shoes Area */}
-                <div className="w-full h-24 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('shoes')}>
+                <div className="w-full h-48 shrink-0 flex items-start justify-center transition-transform duration-300 hover:scale-105 cursor-pointer -mt-4" onClick={() => setActiveTab('shoes')}>
                   <ShoesIcon id={currentShoes.id} className="w-full h-full max-w-[220px]" />
                 </div>
              </div>
