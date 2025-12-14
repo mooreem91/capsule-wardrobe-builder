@@ -9,6 +9,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export function OutfitBuilder() {
+  // Items state (for deletion)
+  const [deletedIds, setDeletedIds] = useState<Set<string>>(new Set());
+  
   // Selection State
   const [selectedIndices, setSelectedIndices] = useState({
     hat: 0,
@@ -21,7 +24,12 @@ export function OutfitBuilder() {
   const [activeTab, setActiveTab] = useState("all");
 
   // Filtered Data Helpers
-  const getCategoryItems = (cat: string) => WARDROBE_DATA.filter(i => i.category === cat);
+  const getCategoryItems = (cat: string) => WARDROBE_DATA.filter(i => i.category === cat && !deletedIds.has(i.id));
+  
+  // Delete handler
+  const deleteItem = (id: string) => {
+    setDeletedIds(prev => new Set([...prev, id]));
+  };
   const hats = getCategoryItems('hat');
   const layers = getCategoryItems('layer');
   const tops = getCategoryItems('top');
@@ -193,7 +201,7 @@ export function OutfitBuilder() {
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                           {getCategoryItems(cat).map(item => (
-                            <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
+                            <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} onDelete={deleteItem} />
                           ))}
                         </div>
                       </div>
@@ -204,7 +212,7 @@ export function OutfitBuilder() {
                    <TabsContent key={cat} value={cat} className="mt-0">
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         {getCategoryItems(cat).map(item => (
-                          <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} />
+                          <ItemCard key={item.id} item={item} selected={isSelected(item)} onClick={() => selectItem(item)} onDelete={deleteItem} />
                         ))}
                       </div>
                    </TabsContent>
