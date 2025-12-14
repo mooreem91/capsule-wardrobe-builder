@@ -7,7 +7,6 @@ import { Shuffle, Check, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 
 export function OutfitBuilder() {
   // Selection State
@@ -36,15 +35,7 @@ export function OutfitBuilder() {
   const currentPants = pants[selectedIndices.pants];
   const currentShoes = shoes[selectedIndices.shoes];
 
-  const currentOutfit = [currentHat, currentLayer, currentTop, currentPants, currentShoes];
   
-  // Stats
-  const totalCost = currentOutfit
-    .filter(p => !p.owned && p.price)
-    .reduce((sum, p) => sum + (p.price || 0), 0);
-  
-  const itemsNeeded = currentOutfit.filter(p => !p.owned).length;
-
   // Selection Handler
   const selectItem = (item: WardrobePiece) => {
     const catList = getCategoryItems(item.category);
@@ -145,27 +136,6 @@ export function OutfitBuilder() {
                   <ShoesIcon id={currentShoes.id} className="w-full h-full max-w-[220px]" />
                 </div>
              </div>
-          </div>
-
-          {/* Quick Stats / Footer */}
-          <div className="py-4 bg-white border-t border-border/50 space-y-3 shrink-0 relative z-20">
-            {itemsNeeded > 0 ? (
-              <div className="flex items-center justify-between text-sm">
-                 <span className="text-muted-foreground">To Buy ({itemsNeeded})</span>
-                 <span className="font-bold text-lg text-wardrobe-saffron">${totalCost}</span>
-              </div>
-            ) : (
-              <div className="flex items-center justify-center gap-2 text-green-500 text-sm font-medium py-1">
-                <Check className="h-4 w-4" />
-                <span>You own this look</span>
-              </div>
-            )}
-            
-            <div className="grid grid-cols-5 gap-1 h-1.5 w-full rounded-full overflow-hidden bg-muted">
-               {currentOutfit.map((item, i) => (
-                 <div key={i} className={cn("h-full", item.owned ? "bg-green-500/50" : "bg-wardrobe-saffron")} />
-               ))}
-            </div>
           </div>
         </div>
       </aside>
@@ -291,16 +261,6 @@ function ItemCard({ item, selected, onClick }: { item: WardrobePiece, selected: 
          
          <div className="flex items-center justify-between mt-1">
             <span className="text-xs text-muted-foreground capitalize">{item.colorName}</span>
-            
-            {item.owned ? (
-              <Badge variant="secondary" className="text-[10px] px-1.5 h-5 bg-green-500/10 text-green-600 hover:bg-green-500/20 border-0">
-                Owned
-              </Badge>
-            ) : (
-              <Badge variant="outline" className="text-[10px] px-1.5 h-5 border-wardrobe-saffron/30 text-wardrobe-saffron bg-wardrobe-saffron/5">
-                ${item.price}
-              </Badge>
-            )}
          </div>
       </div>
     </div>
