@@ -66,7 +66,7 @@ export const WARDROBE_DATA: WardrobePiece[] = [
   // SHOES
   { id: 's1', name: 'Nike SB (B&W)', category: 'shoes', colorHex: COLORS.black, colorName: 'Black/White', owned: true, inCart: false },
   { id: 's2', name: 'White Air Forces', category: 'shoes', colorHex: COLORS.white, colorName: 'White', owned: true, inCart: false },
-  { id: 's3', name: 'Blazer Low', category: 'shoes', colorHex: COLORS.white, colorName: 'White', owned: true, inCart: false },
+  { id: 's3', name: 'Nike Blazer Low 77', category: 'shoes', colorHex: COLORS.white, colorName: 'White', owned: true, inCart: false },
   { id: 's4', name: 'Reebok Club C', category: 'shoes', colorHex: '#e5e5e5', colorName: 'White/Grey', owned: false, inCart: true, price: 71, priority: 'now' },
   { id: 's5', name: 'Nike Court Shot', category: 'shoes', colorHex: COLORS.white, colorName: 'White', owned: false, inCart: true, price: 80, priority: 'now' },
   { id: 's6', name: 'Black Loafers', category: 'shoes', colorHex: COLORS.black, colorName: 'Black', owned: false, inCart: false, price: 150, priority: 'later' },

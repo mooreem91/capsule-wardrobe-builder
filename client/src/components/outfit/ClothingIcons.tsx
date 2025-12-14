@@ -37,7 +37,7 @@ import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_flat_la
 // SHOES
 import nikeSB from "@assets/generated_images/black_and_white_nike_sb_sneakers_side_view.png";
 import airForces from "@assets/generated_images/white_nike_air_force_1_sneaker_side_profile_photography.png";
-import blazerLow from "@assets/generated_images/white_nike_blazer_low_with_black_swoosh_side_profile.png";
+import blazerLow from "@assets/generated_images/nike_blazer_low_77.png";
 import clubC from "@assets/generated_images/white_and_grey_reebok_club_c_sneaker_side_profile_photography.png";
 import courtShot from "@assets/generated_images/white_nike_court_shot_sneaker_side_profile_photography.png";
 import loafers from "@assets/generated_images/black_leather_loafer_side_profile_photography.png";
