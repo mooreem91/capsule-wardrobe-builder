@@ -3,7 +3,7 @@ import { useState } from "react";
 import { WARDROBE_DATA, WardrobePiece, PRESETS, Preset } from "@/lib/data";
 import { HatIcon, LayerIcon, TopIcon, PantsIcon, ShoesIcon } from "./ClothingIcons";
 import { Button } from "@/components/ui/button";
-import { Shuffle, Check, Search } from "lucide-react";
+import { Shuffle, Check, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -220,7 +220,7 @@ export function OutfitBuilder() {
 }
 
 // Individual Item Card Component
-function ItemCard({ item, selected, onClick }: { item: WardrobePiece, selected: boolean, onClick: () => void }) {
+function ItemCard({ item, selected, onClick, onDelete }: { item: WardrobePiece, selected: boolean, onClick: () => void, onDelete?: (id: string) => void }) {
   return (
     <div 
       onClick={onClick}
@@ -231,6 +231,16 @@ function ItemCard({ item, selected, onClick }: { item: WardrobePiece, selected: 
           : "bg-card hover:bg-accent/50 border-border/40 hover:border-border hover:shadow-sm"
       )}
     >
+      {onDelete && (
+        <button 
+          onClick={(e) => { e.stopPropagation(); onDelete(item.id); }}
+          className="opacity-0 group-hover:opacity-100 absolute top-1 right-1 z-10 p-1 rounded-full bg-red-500 hover:bg-red-600 text-white transition-all"
+          data-testid={`delete-item-${item.id}`}
+        >
+          <X className="h-3 w-3" />
+        </button>
+      )}
+      
       {/* Color Preview Area */}
       <div 
         className="w-full aspect-[4/3] rounded-lg relative overflow-hidden shadow-inner border border-black/5 bg-white"
