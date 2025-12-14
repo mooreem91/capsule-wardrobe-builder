@@ -20,7 +20,7 @@ import forestSweater from "@assets/generated_images/forest_green_sweater_flat_la
 import wineCrewneck from "@assets/generated_images/wine_red_crewneck_sweatshirt_flat_lay_photography.png";
 
 // TOPS
-import sageTee from "@assets/generated_images/sage_green_t-shirt_front_view_ghost_mannequin.png";
+import sageTee from "@assets/generated_images/sage_green_t-shirt_flat_lay_photography.png";
 import navyButtonDown from "@assets/generated_images/navy_button_down_shirt_flat_lay_photography.png";
 import tanStriped from "@assets/generated_images/tan_striped_button_up_shirt_flat_lay_photography.png";
 import whiteTee from "@assets/generated_images/white_crew_neck_t-shirt_flat_lay_photography.png";
@@ -30,7 +30,7 @@ import terracottaTee from "@assets/generated_images/terracotta_t-shirt_flat_lay_
 import oliveTee from "@assets/generated_images/olive_green_t-shirt_flat_lay_photography.png";
 
 // PANTS
-import blackDrawstring from "@assets/generated_images/black_drawstring_pants_front_view_ghost_mannequin.png";
+import blackDrawstring from "@assets/generated_images/black_drawstring_pants_flat_lay_photography.png";
 import blackChinos from "@assets/generated_images/black_chinos_straight_flat_lay.png";
 import denimJeans from "@assets/generated_images/medium_wash_denim_jeans_straight_flat_lay.png";
 
