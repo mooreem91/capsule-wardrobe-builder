@@ -10,24 +10,24 @@ import blackHat from "@assets/generated_images/black_dad_hat_flat_lay_photograph
 import whiteHat from "@assets/generated_images/white_dad_hat_flat_lay_photography.png";
 
 // LAYERS
-import charcoalOvershirt from "@assets/generated_images/charcoal_overshirt_flat_lay_photography.png";
-import oliveChore from "@assets/generated_images/olive_chore_coat_flat_lay_photography.png";
-import navyBomber from "@assets/generated_images/navy_bomber_jacket_flat_lay_photography.png";
-import blackBomber from "@assets/generated_images/black_bomber_jacket_flat_lay_photography.png";
-import saffronHoodie from "@assets/generated_images/saffron_yellow_hoodie_flat_lay_photography.png";
-import greyCrewneck from "@assets/generated_images/grey_crewneck_sweatshirt_flat_lay_photography.png";
-import forestSweater from "@assets/generated_images/forest_green_sweater_flat_lay_photography.png";
-import wineCrewneck from "@assets/generated_images/wine_red_crewneck_sweatshirt_flat_lay_photography.png";
+import charcoalOvershirt from "@assets/generated_images/charcoal_flat_overshirt.png";
+import oliveChore from "@assets/generated_images/olive_flat_chore_coat.png";
+import navyBomber from "@assets/generated_images/navy_flat_bomber.png";
+import blackBomber from "@assets/generated_images/black_flat_bomber.png";
+import saffronHoodie from "@assets/generated_images/saffron_flat_hoodie.png";
+import greyCrewneck from "@assets/generated_images/grey_flat_crewneck.png";
+import forestSweater from "@assets/generated_images/forest_flat_sweater.png";
+import wineCrewneck from "@assets/generated_images/wine_flat_crewneck.png";
 
 // TOPS
-import sageTee from "@assets/generated_images/sage_green_t-shirt_flat_lay_photography.png";
+import sageTee from "@assets/generated_images/sage_green_flat_t-shirt.png";
 import navyButtonDown from "@assets/generated_images/navy_button_down_shirt_flat_lay_photography.png";
 import tanStriped from "@assets/generated_images/tan_striped_button_up_shirt_flat_lay_photography.png";
-import whiteTee from "@assets/generated_images/white_crew_neck_t-shirt_flat_lay_photography.png";
-import blackTee from "@assets/generated_images/black_t-shirt_flat_lay_photography.png";
-import saffronTee from "@assets/generated_images/saffron_yellow_t-shirt_flat_lay_photography.png";
-import terracottaTee from "@assets/generated_images/terracotta_t-shirt_flat_lay_photography.png";
-import oliveTee from "@assets/generated_images/olive_green_t-shirt_flat_lay_photography.png";
+import whiteTee from "@assets/generated_images/white_flat_t-shirt.png";
+import blackTee from "@assets/generated_images/black_flat_t-shirt.png";
+import saffronTee from "@assets/generated_images/saffron_flat_t-shirt.png";
+import terracottaTee from "@assets/generated_images/terracotta_flat_t-shirt.png";
+import oliveTee from "@assets/generated_images/olive_flat_t-shirt.png";
 
 // PANTS
 import blackDrawstring from "@assets/generated_images/black_drawstring_pants_flat_lay.png";
